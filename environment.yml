@@ -1,0 +1,9 @@
+name: vit-env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pytorch
+  - transformers
+  - pillow
+  - requests
