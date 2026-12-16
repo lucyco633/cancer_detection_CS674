@@ -48,22 +48,84 @@ class CSVImageDataset(Dataset):
         return img, label
 
 
-def build_transforms(mean=(0.5, 0.5, 0.5), std=(0.5, 0.5, 0.5), augment_train=False, horizontal_flip=True):
-    # get mean and std from ViT image processor
-    train_steps = []
-    if augment_train and horizontal_flip:
-        train_steps.append(transforms.RandomHorizontalFlip())
-    train_steps.extend([
+def get_norm_stats(processor_or_preprocess) -> tuple[tuple[float, ...], tuple[float, ...]]:
+    """
+    Extracts `(mean, std)` normalization tuples from either:
+    - a Hugging Face image processor (`image_mean`, `image_std`), or
+    - an OpenCLIP transform pipeline (`transforms.Normalize` inside `.transforms`).
+    """
+    if hasattr(processor_or_preprocess, "image_mean") and hasattr(processor_or_preprocess, "image_std"):
+        mean = tuple(processor_or_preprocess.image_mean)
+        std = tuple(processor_or_preprocess.image_std)
+        return mean, std
+
+    if hasattr(processor_or_preprocess, "transforms"):
+        for t in processor_or_preprocess.transforms:
+            if isinstance(t, transforms.Normalize):
+                mean = tuple(float(x) for x in t.mean)
+                std = tuple(float(x) for x in t.std)
+                return mean, std
+
+    raise ValueError(
+        f"Could not extract (mean, std) from processor/preprocess object: {type(processor_or_preprocess)}"
+    )
+
+
+def build_transforms(
+    processor_or_preprocess,
+    is_train: bool = False,
+    image_size: int = 224,
+    use_native_eval_preprocess: bool = True,
+):
+    """
+    Builds a `torchvision.transforms.Compose` pipeline aligned with `load_backbone`.
+
+    For evaluation (`is_train=False`), if `processor_or_preprocess` is already a
+    callable `torchvision` transform (such as OpenCLIP's `preprocess_val`) and
+    `use_native_eval_preprocess=True`, it can be returned directly.
+    For training (`is_train=True`), applies optional light flips/rotations suitable
+    for cell/pathology images while preserving the backbone's exact `mean` and `std`.
+    """
+    if not is_train and use_native_eval_preprocess and callable(processor_or_preprocess):
+        # Note: Hugging Face processors also define `__call__`, so only return directly
+        # when it is a torchvision transform pipeline (`transforms.Compose`).
+        if isinstance(processor_or_preprocess, transforms.Compose):
+            return processor_or_preprocess
+
+    mean, std = get_norm_stats(processor_or_preprocess)
+
+    if is_train:
+        return transforms.Compose([
+            transforms.Resize((image_size, image_size)),
+            transforms.RandomHorizontalFlip(p=0.5),
+            transforms.RandomVerticalFlip(p=0.5),
+            transforms.ToTensor(),
+            transforms.Normalize(mean=mean, std=std),
+        ])
+
+    return transforms.Compose([
+        transforms.Resize((image_size, image_size)),
         transforms.ToTensor(),
         transforms.Normalize(mean=mean, std=std),
     ])
 
-    eval_transform = transforms.Compose([
-        transforms.ToTensor(),
-        transforms.Normalize(mean=mean, std=std),
-    ])
 
-    return transforms.Compose(train_steps), eval_transform
+# def build_transforms(mean=(0.5, 0.5, 0.5), std=(0.5, 0.5, 0.5), augment_train=False, horizontal_flip=True):
+#     # get mean and std from ViT image processor
+#     train_steps = []
+#     if augment_train and horizontal_flip:
+#         train_steps.append(transforms.RandomHorizontalFlip())
+#     train_steps.extend([
+#         transforms.ToTensor(),
+#         transforms.Normalize(mean=mean, std=std),
+#     ])
+
+#     eval_transform = transforms.Compose([
+#         transforms.ToTensor(),
+#         transforms.Normalize(mean=mean, std=std),
+#     ])
+
+#     return transforms.Compose(train_steps), eval_transform
 
 
 def build_dataloaders(splits_dir, image_dir, seed, path_col, label_col, batch_size, eval_batch_size, num_workers, train_transform=None, eval_transform=None):

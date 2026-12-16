@@ -1,0 +1,193 @@
+nohup: ignoring input
+Running linear probing smoke/benchmark suite on device: cuda
+
+========================================================================
+Testing linear probe on: google/vit-base-patch16-224
+========================================================================
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 4835.13it/s]
+[transformers] [1mViTModel LOAD REPORT[0m from: google/vit-base-patch16-224
+Key                 | Status     | 
+--------------------+------------+-
+classifier.weight   | UNEXPECTED | 
+classifier.bias     | UNEXPECTED | 
+pooler.dense.weight | MISSING    | 
+pooler.dense.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 5672.97it/s]
+[transformers] [1mViTModel LOAD REPORT[0m from: google/vit-base-patch16-224
+Key                 | Status     | 
+--------------------+------------+-
+classifier.weight   | UNEXPECTED | 
+classifier.bias     | UNEXPECTED | 
+pooler.dense.weight | MISSING    | 
+pooler.dense.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[LinearProbe | Epoch 01/25] train_loss=1.6451 train_acc=0.1927 | val_loss=1.5897 val_acc=0.2444
+[LinearProbe | Epoch 02/25] train_loss=1.5828 train_acc=0.2639 | val_loss=1.5316 val_acc=0.3765
+[LinearProbe | Epoch 03/25] train_loss=1.5251 train_acc=0.3845 | val_loss=1.4762 val_acc=0.4802
+[LinearProbe | Epoch 04/25] train_loss=1.4701 train_acc=0.4809 | val_loss=1.4227 val_acc=0.5469
+[LinearProbe | Epoch 05/25] train_loss=1.4171 train_acc=0.5615 | val_loss=1.3709 val_acc=0.6049
+[LinearProbe | Epoch 06/25] train_loss=1.3658 train_acc=0.6175 | val_loss=1.3208 val_acc=0.6519
+[LinearProbe | Epoch 07/25] train_loss=1.3162 train_acc=0.6624 | val_loss=1.2726 val_acc=0.6988
+[LinearProbe | Epoch 08/25] train_loss=1.2684 train_acc=0.7052 | val_loss=1.2264 val_acc=0.7210
+[LinearProbe | Epoch 09/25] train_loss=1.2227 train_acc=0.7254 | val_loss=1.1823 val_acc=0.7346
+[LinearProbe | Epoch 10/25] train_loss=1.1790 train_acc=0.7456 | val_loss=1.1402 val_acc=0.7543
+[LinearProbe | Epoch 11/25] train_loss=1.1374 train_acc=0.7620 | val_loss=1.1003 val_acc=0.7704
+[LinearProbe | Epoch 12/25] train_loss=1.0977 train_acc=0.7736 | val_loss=1.0624 val_acc=0.7802
+[LinearProbe | Epoch 13/25] train_loss=1.0600 train_acc=0.7822 | val_loss=1.0265 val_acc=0.7901
+[LinearProbe | Epoch 14/25] train_loss=1.0242 train_acc=0.7909 | val_loss=0.9925 val_acc=0.7889
+[LinearProbe | Epoch 15/25] train_loss=0.9901 train_acc=0.7987 | val_loss=0.9604 val_acc=0.7926
+[LinearProbe | Epoch 16/25] train_loss=0.9578 train_acc=0.8049 | val_loss=0.9301 val_acc=0.7926
+[LinearProbe | Epoch 17/25] train_loss=0.9272 train_acc=0.8098 | val_loss=0.9014 val_acc=0.8012
+[LinearProbe | Epoch 18/25] train_loss=0.8981 train_acc=0.8143 | val_loss=0.8745 val_acc=0.8074
+[LinearProbe | Epoch 19/25] train_loss=0.8707 train_acc=0.8168 | val_loss=0.8490 val_acc=0.8074
+[LinearProbe | Epoch 20/25] train_loss=0.8447 train_acc=0.8189 | val_loss=0.8251 val_acc=0.8074
+[LinearProbe | Epoch 21/25] train_loss=0.8202 train_acc=0.8217 | val_loss=0.8025 val_acc=0.8086
+[LinearProbe | Epoch 22/25] train_loss=0.7970 train_acc=0.8250 | val_loss=0.7811 val_acc=0.8123
+[LinearProbe | Epoch 23/25] train_loss=0.7750 train_acc=0.8279 | val_loss=0.7609 val_acc=0.8160
+[LinearProbe | Epoch 24/25] train_loss=0.7542 train_acc=0.8341 | val_loss=0.7418 val_acc=0.8210
+[LinearProbe | Epoch 25/25] train_loss=0.7345 train_acc=0.8378 | val_loss=0.7237 val_acc=0.8222
+Summary [google/vit-base-patch16-224] -> Train Acc: 0.8407, Train F1: 0.8400 | Val Acc: 0.8222, Val F1: 0.8203
+
+========================================================================
+Testing linear probe on: owkin/phikon-v2
+========================================================================
+Loading weights:   0%|          | 0/439 [00:00<?, ?it/s]Loading weights: 100%|██████████| 439/439 [00:00<00:00, 6134.15it/s]
+Loading weights:   0%|          | 0/439 [00:00<?, ?it/s]Loading weights: 100%|██████████| 439/439 [00:00<00:00, 4672.29it/s]
+[LinearProbe | Epoch 01/25] train_loss=1.6249 train_acc=0.1754 | val_loss=1.5684 val_acc=0.3259
+[LinearProbe | Epoch 02/25] train_loss=1.5635 train_acc=0.3466 | val_loss=1.5108 val_acc=0.5025
+[LinearProbe | Epoch 03/25] train_loss=1.5044 train_acc=0.5410 | val_loss=1.4551 val_acc=0.6481
+[LinearProbe | Epoch 04/25] train_loss=1.4474 train_acc=0.6649 | val_loss=1.4015 val_acc=0.7235
+[LinearProbe | Epoch 05/25] train_loss=1.3924 train_acc=0.7369 | val_loss=1.3498 val_acc=0.7630
+[LinearProbe | Epoch 06/25] train_loss=1.3396 train_acc=0.7814 | val_loss=1.3002 val_acc=0.7852
+[LinearProbe | Epoch 07/25] train_loss=1.2888 train_acc=0.8069 | val_loss=1.2526 val_acc=0.7988
+[LinearProbe | Epoch 08/25] train_loss=1.2402 train_acc=0.8193 | val_loss=1.2072 val_acc=0.8012
+[LinearProbe | Epoch 09/25] train_loss=1.1937 train_acc=0.8271 | val_loss=1.1638 val_acc=0.8012
+[LinearProbe | Epoch 10/25] train_loss=1.1494 train_acc=0.8337 | val_loss=1.1226 val_acc=0.8086
+[LinearProbe | Epoch 11/25] train_loss=1.1072 train_acc=0.8357 | val_loss=1.0835 val_acc=0.8148
+[LinearProbe | Epoch 12/25] train_loss=1.0671 train_acc=0.8411 | val_loss=1.0464 val_acc=0.8160
+[LinearProbe | Epoch 13/25] train_loss=1.0291 train_acc=0.8440 | val_loss=1.0113 val_acc=0.8160
+[LinearProbe | Epoch 14/25] train_loss=0.9931 train_acc=0.8460 | val_loss=0.9781 val_acc=0.8173
+[LinearProbe | Epoch 15/25] train_loss=0.9591 train_acc=0.8501 | val_loss=0.9468 val_acc=0.8198
+[LinearProbe | Epoch 16/25] train_loss=0.9269 train_acc=0.8518 | val_loss=0.9173 val_acc=0.8247
+[LinearProbe | Epoch 17/25] train_loss=0.8965 train_acc=0.8543 | val_loss=0.8894 val_acc=0.8247
+[LinearProbe | Epoch 18/25] train_loss=0.8678 train_acc=0.8559 | val_loss=0.8632 val_acc=0.8247
+[LinearProbe | Epoch 19/25] train_loss=0.8408 train_acc=0.8563 | val_loss=0.8385 val_acc=0.8272
+[LinearProbe | Epoch 20/25] train_loss=0.8153 train_acc=0.8596 | val_loss=0.8152 val_acc=0.8272
+[LinearProbe | Epoch 21/25] train_loss=0.7912 train_acc=0.8604 | val_loss=0.7932 val_acc=0.8296
+[LinearProbe | Epoch 22/25] train_loss=0.7686 train_acc=0.8608 | val_loss=0.7725 val_acc=0.8333
+[LinearProbe | Epoch 23/25] train_loss=0.7472 train_acc=0.8637 | val_loss=0.7531 val_acc=0.8358
+[LinearProbe | Epoch 24/25] train_loss=0.7271 train_acc=0.8658 | val_loss=0.7347 val_acc=0.8358
+[LinearProbe | Epoch 25/25] train_loss=0.7081 train_acc=0.8670 | val_loss=0.7175 val_acc=0.8358
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Summary [owkin/phikon-v2] -> Train Acc: 0.8637, Train F1: 0.8626 | Val Acc: 0.8358, Val F1: 0.8342
+
+========================================================================
+Testing linear probe on: openai/clip-vit-base-patch16
+========================================================================
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 31838.06it/s]
+[transformers] [1mCLIPVisionModel LOAD REPORT[0m from: openai/clip-vit-base-patch16
+Key                                                          | Status     |  | 
+-------------------------------------------------------------+------------+--+-
+text_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+text_projection.weight                                       | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+text_model.embeddings.token_embedding.weight                 | UNEXPECTED |  | 
+text_model.final_layer_norm.bias                             | UNEXPECTED |  | 
+visual_projection.weight                                     | UNEXPECTED |  | 
+text_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+text_model.final_layer_norm.weight                           | UNEXPECTED |  | 
+logit_scale                                                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 25413.83it/s]
+[transformers] [1mCLIPVisionModel LOAD REPORT[0m from: openai/clip-vit-base-patch16
+Key                                                          | Status     |  | 
+-------------------------------------------------------------+------------+--+-
+text_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+text_projection.weight                                       | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+text_model.embeddings.token_embedding.weight                 | UNEXPECTED |  | 
+text_model.final_layer_norm.bias                             | UNEXPECTED |  | 
+visual_projection.weight                                     | UNEXPECTED |  | 
+text_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+text_model.final_layer_norm.weight                           | UNEXPECTED |  | 
+logit_scale                                                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[LinearProbe | Epoch 01/25] train_loss=1.8007 train_acc=0.1923 | val_loss=1.6442 val_acc=0.3000
+[LinearProbe | Epoch 02/25] train_loss=1.6213 train_acc=0.3166 | val_loss=1.5427 val_acc=0.3691
+[LinearProbe | Epoch 03/25] train_loss=1.5186 train_acc=0.3792 | val_loss=1.4685 val_acc=0.3889
+[LinearProbe | Epoch 04/25] train_loss=1.4426 train_acc=0.4253 | val_loss=1.4132 val_acc=0.4556
+[LinearProbe | Epoch 05/25] train_loss=1.3856 train_acc=0.4858 | val_loss=1.3673 val_acc=0.4543
+[LinearProbe | Epoch 06/25] train_loss=1.3378 train_acc=0.4895 | val_loss=1.3176 val_acc=0.4642
+[LinearProbe | Epoch 07/25] train_loss=1.2863 train_acc=0.4957 | val_loss=1.2601 val_acc=0.4914
+[LinearProbe | Epoch 08/25] train_loss=1.2266 train_acc=0.5204 | val_loss=1.1996 val_acc=0.5457
+[LinearProbe | Epoch 09/25] train_loss=1.1640 train_acc=0.5830 | val_loss=1.1434 val_acc=0.6210
+[LinearProbe | Epoch 10/25] train_loss=1.1059 train_acc=0.6595 | val_loss=1.0958 val_acc=0.6840
+[LinearProbe | Epoch 11/25] train_loss=1.0568 train_acc=0.7085 | val_loss=1.0570 val_acc=0.7099
+[LinearProbe | Epoch 12/25] train_loss=1.0169 train_acc=0.7275 | val_loss=1.0241 val_acc=0.7185
+[LinearProbe | Epoch 13/25] train_loss=0.9835 train_acc=0.7361 | val_loss=0.9937 val_acc=0.7247
+[LinearProbe | Epoch 14/25] train_loss=0.9530 train_acc=0.7448 | val_loss=0.9639 val_acc=0.7321
+[LinearProbe | Epoch 15/25] train_loss=0.9230 train_acc=0.7567 | val_loss=0.9341 val_acc=0.7333
+[LinearProbe | Epoch 16/25] train_loss=0.8928 train_acc=0.7637 | val_loss=0.9046 val_acc=0.7444
+[LinearProbe | Epoch 17/25] train_loss=0.8626 train_acc=0.7715 | val_loss=0.8762 val_acc=0.7568
+[LinearProbe | Epoch 18/25] train_loss=0.8329 train_acc=0.7802 | val_loss=0.8498 val_acc=0.7605
+[LinearProbe | Epoch 19/25] train_loss=0.8047 train_acc=0.7851 | val_loss=0.8262 val_acc=0.7679
+[LinearProbe | Epoch 20/25] train_loss=0.7790 train_acc=0.7888 | val_loss=0.8053 val_acc=0.7654
+[LinearProbe | Epoch 21/25] train_loss=0.7561 train_acc=0.7921 | val_loss=0.7866 val_acc=0.7642
+[LinearProbe | Epoch 22/25] train_loss=0.7358 train_acc=0.7954 | val_loss=0.7692 val_acc=0.7704
+[LinearProbe | Epoch 23/25] train_loss=0.7170 train_acc=0.7970 | val_loss=0.7522 val_acc=0.7753
+[LinearProbe | Epoch 24/25] train_loss=0.6992 train_acc=0.8016 | val_loss=0.7355 val_acc=0.7802
+[LinearProbe | Epoch 25/25] train_loss=0.6819 train_acc=0.8073 | val_loss=0.7189 val_acc=0.7815
+Summary [openai/clip-vit-base-patch16] -> Train Acc: 0.8086, Train F1: 0.8087 | Val Acc: 0.7815, Val F1: 0.7827
+
+========================================================================
+Testing linear probe on: microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224
+========================================================================
+[ERROR] Failed on microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224: addmm: mat1 and mat2 shapes cannot be multiplied (2429x512 and 768x5)
+
+
+========================================================================
+FINAL LINEAR PROBING SUMMARY
+========================================================================
+google/vit-base-patch16-224                          | Val Acc: 0.8222 | Val F1: 0.8203
+owkin/phikon-v2                                      | Val Acc: 0.8358 | Val F1: 0.8342
+openai/clip-vit-base-patch16                         | Val Acc: 0.7815 | Val F1: 0.7827
+microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224 | FAIL: addmm: mat1 and mat2 shapes cannot be multiplied (2429x512 and 768x5)

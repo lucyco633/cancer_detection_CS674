@@ -1,0 +1,238 @@
+[
+  {
+    "model": "google/vit-base-patch16-224",
+    "paradigm": "linear_probe",
+    "config": "lp_lr1e-3_ep25",
+    "val_acc": 0.8333333134651184,
+    "val_macro_f1": 0.8309404669670334,
+    "params": "{\"name\": \"lp_lr1e-3_ep25\", \"lr\": 0.001, \"weight_decay\": 0.0001, \"epochs\": 25}"
+  },
+  {
+    "model": "google/vit-base-patch16-224",
+    "paradigm": "linear_probe",
+    "config": "lp_lr5e-4_ep25",
+    "val_acc": 0.8012345433235168,
+    "val_macro_f1": 0.798904912716791,
+    "params": "{\"name\": \"lp_lr5e-4_ep25\", \"lr\": 0.0005, \"weight_decay\": 0.0001, \"epochs\": 25}"
+  },
+  {
+    "model": "google/vit-base-patch16-224",
+    "paradigm": "lora",
+    "config": "lora_r8_a16_lr1e-4",
+    "val_acc": 0.9530864357948303,
+    "val_macro_f1": 0.9530095665155661,
+    "params": "{\"name\": \"lora_r8_a16_lr1e-4\", \"r\": 8, \"lora_alpha\": 16, \"lora_dropout\": 0.1, \"lr\": 0.0001, \"head_lr\": 0.0005, \"weight_decay\": 0.01, \"epochs\": 15}"
+  },
+  {
+    "model": "google/vit-base-patch16-224",
+    "paradigm": "lora",
+    "config": "lora_r16_a32_lr5e-5",
+    "val_acc": 0.9395061731338501,
+    "val_macro_f1": 0.9387767280247488,
+    "params": "{\"name\": \"lora_r16_a32_lr5e-5\", \"r\": 16, \"lora_alpha\": 32, \"lora_dropout\": 0.1, \"lr\": 5e-05, \"head_lr\": 0.0005, \"weight_decay\": 0.01, \"epochs\": 15}"
+  },
+  {
+    "model": "google/vit-base-patch16-224",
+    "paradigm": "few_shot",
+    "config": "fs_5w_5s_cos",
+    "val_acc": 0.6779333353042603,
+    "val_macro_f1": 0.6766609133787782,
+    "ci95": 0.008374385823038734,
+    "params": "{\"name\": \"fs_5w_5s_cos\", \"n_way\": 5, \"k_shot\": 5, \"q_query\": 10, \"num_episodes\": 300, \"metric\": \"cosine\", \"normalize\": true, \"train_head\": false}"
+  },
+  {
+    "model": "google/vit-base-patch16-224",
+    "paradigm": "few_shot",
+    "config": "fs_5w_1s_cos",
+    "val_acc": 0.46299999952316284,
+    "val_macro_f1": 0.45965942103232604,
+    "ci95": 0.010332663006518895,
+    "params": "{\"name\": \"fs_5w_1s_cos\", \"n_way\": 5, \"k_shot\": 1, \"q_query\": 10, \"num_episodes\": 300, \"metric\": \"cosine\", \"normalize\": true, \"train_head\": false}"
+  },
+  {
+    "model": "google/vit-base-patch16-224",
+    "paradigm": "few_shot",
+    "config": "fs_5w_5s_euc_head",
+    "val_acc": 0.9089999794960022,
+    "val_macro_f1": 0.9072816412263764,
+    "ci95": 0.004285859019768907,
+    "params": "{\"name\": \"fs_5w_5s_euc_head\", \"n_way\": 5, \"k_shot\": 5, \"q_query\": 10, \"num_episodes\": 300, \"metric\": \"euclidean\", \"normalize\": true, \"train_head\": true, \"head_epochs\": 15, \"head_lr\": 0.001}"
+  },
+  {
+    "model": "owkin/phikon-v2",
+    "paradigm": "linear_probe",
+    "config": "lp_lr1e-3_ep25",
+    "val_acc": 0.8358024954795837,
+    "val_macro_f1": 0.8335907179230014,
+    "params": "{\"name\": \"lp_lr1e-3_ep25\", \"lr\": 0.001, \"weight_decay\": 0.0001, \"epochs\": 25}"
+  },
+  {
+    "model": "owkin/phikon-v2",
+    "paradigm": "linear_probe",
+    "config": "lp_lr5e-4_ep25",
+    "val_acc": 0.8222222328186035,
+    "val_macro_f1": 0.819306816752049,
+    "params": "{\"name\": \"lp_lr5e-4_ep25\", \"lr\": 0.0005, \"weight_decay\": 0.0001, \"epochs\": 25}"
+  },
+  {
+    "model": "owkin/phikon-v2",
+    "paradigm": "lora",
+    "config": "lora_r8_a16_lr1e-4",
+    "val_acc": 0.9506173133850098,
+    "val_macro_f1": 0.9507519176744321,
+    "params": "{\"name\": \"lora_r8_a16_lr1e-4\", \"r\": 8, \"lora_alpha\": 16, \"lora_dropout\": 0.1, \"lr\": 0.0001, \"head_lr\": 0.0005, \"weight_decay\": 0.01, \"epochs\": 15}"
+  },
+  {
+    "model": "owkin/phikon-v2",
+    "paradigm": "lora",
+    "config": "lora_r16_a32_lr5e-5",
+    "val_acc": 0.9493827223777771,
+    "val_macro_f1": 0.9492210334700782,
+    "params": "{\"name\": \"lora_r16_a32_lr5e-5\", \"r\": 16, \"lora_alpha\": 32, \"lora_dropout\": 0.1, \"lr\": 5e-05, \"head_lr\": 0.0005, \"weight_decay\": 0.01, \"epochs\": 15}"
+  },
+  {
+    "model": "owkin/phikon-v2",
+    "paradigm": "few_shot",
+    "config": "fs_5w_5s_cos",
+    "val_acc": 0.7351333498954773,
+    "val_macro_f1": 0.7280753248022546,
+    "ci95": 0.007375269033398403,
+    "params": "{\"name\": \"fs_5w_5s_cos\", \"n_way\": 5, \"k_shot\": 5, \"q_query\": 10, \"num_episodes\": 300, \"metric\": \"cosine\", \"normalize\": true, \"train_head\": false}"
+  },
+  {
+    "model": "owkin/phikon-v2",
+    "paradigm": "few_shot",
+    "config": "fs_5w_1s_cos",
+    "val_acc": 0.5410666465759277,
+    "val_macro_f1": 0.5341652888524259,
+    "ci95": 0.010110513097116523,
+    "params": "{\"name\": \"fs_5w_1s_cos\", \"n_way\": 5, \"k_shot\": 1, \"q_query\": 10, \"num_episodes\": 300, \"metric\": \"cosine\", \"normalize\": true, \"train_head\": false}"
+  },
+  {
+    "model": "owkin/phikon-v2",
+    "paradigm": "few_shot",
+    "config": "fs_5w_5s_euc_head",
+    "val_acc": 0.9212666749954224,
+    "val_macro_f1": 0.9200995393446776,
+    "ci95": 0.004080163444239227,
+    "params": "{\"name\": \"fs_5w_5s_euc_head\", \"n_way\": 5, \"k_shot\": 5, \"q_query\": 10, \"num_episodes\": 300, \"metric\": \"euclidean\", \"normalize\": true, \"train_head\": true, \"head_epochs\": 15, \"head_lr\": 0.001}"
+  },
+  {
+    "model": "openai/clip-vit-base-patch16",
+    "paradigm": "linear_probe",
+    "config": "lp_lr1e-3_ep25",
+    "val_acc": 0.8024691343307495,
+    "val_macro_f1": 0.8019501876858959,
+    "params": "{\"name\": \"lp_lr1e-3_ep25\", \"lr\": 0.001, \"weight_decay\": 0.0001, \"epochs\": 25}"
+  },
+  {
+    "model": "openai/clip-vit-base-patch16",
+    "paradigm": "linear_probe",
+    "config": "lp_lr5e-4_ep25",
+    "val_acc": 0.7037037014961243,
+    "val_macro_f1": 0.6972456551678968,
+    "params": "{\"name\": \"lp_lr5e-4_ep25\", \"lr\": 0.0005, \"weight_decay\": 0.0001, \"epochs\": 25}"
+  },
+  {
+    "model": "openai/clip-vit-base-patch16",
+    "paradigm": "lora",
+    "config": "lora_r8_a16_lr1e-4",
+    "val_acc": 0.9444444179534912,
+    "val_macro_f1": 0.944554255954483,
+    "params": "{\"name\": \"lora_r8_a16_lr1e-4\", \"r\": 8, \"lora_alpha\": 16, \"lora_dropout\": 0.1, \"lr\": 0.0001, \"head_lr\": 0.0005, \"weight_decay\": 0.01, \"epochs\": 15}"
+  },
+  {
+    "model": "openai/clip-vit-base-patch16",
+    "paradigm": "lora",
+    "config": "lora_r16_a32_lr5e-5",
+    "val_acc": 0.9222221970558167,
+    "val_macro_f1": 0.9211244675041212,
+    "params": "{\"name\": \"lora_r16_a32_lr5e-5\", \"r\": 16, \"lora_alpha\": 32, \"lora_dropout\": 0.1, \"lr\": 5e-05, \"head_lr\": 0.0005, \"weight_decay\": 0.01, \"epochs\": 15}"
+  },
+  {
+    "model": "openai/clip-vit-base-patch16",
+    "paradigm": "few_shot",
+    "config": "fs_5w_5s_cos",
+    "val_acc": 0.604533314704895,
+    "val_macro_f1": 0.6017570381784805,
+    "ci95": 0.008745415912859726,
+    "params": "{\"name\": \"fs_5w_5s_cos\", \"n_way\": 5, \"k_shot\": 5, \"q_query\": 10, \"num_episodes\": 300, \"metric\": \"cosine\", \"normalize\": true, \"train_head\": false}"
+  },
+  {
+    "model": "openai/clip-vit-base-patch16",
+    "paradigm": "few_shot",
+    "config": "fs_5w_1s_cos",
+    "val_acc": 0.4187999963760376,
+    "val_macro_f1": 0.42048066942036266,
+    "ci95": 0.010669270237052967,
+    "params": "{\"name\": \"fs_5w_1s_cos\", \"n_way\": 5, \"k_shot\": 1, \"q_query\": 10, \"num_episodes\": 300, \"metric\": \"cosine\", \"normalize\": true, \"train_head\": false}"
+  },
+  {
+    "model": "openai/clip-vit-base-patch16",
+    "paradigm": "few_shot",
+    "config": "fs_5w_5s_euc_head",
+    "val_acc": 0.9021333456039429,
+    "val_macro_f1": 0.901303624789854,
+    "ci95": 0.004357874179347498,
+    "params": "{\"name\": \"fs_5w_5s_euc_head\", \"n_way\": 5, \"k_shot\": 5, \"q_query\": 10, \"num_episodes\": 300, \"metric\": \"euclidean\", \"normalize\": true, \"train_head\": true, \"head_epochs\": 15, \"head_lr\": 0.001}"
+  },
+  {
+    "model": "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+    "paradigm": "linear_probe",
+    "config": "lp_lr1e-3_ep25",
+    "val_acc": 0.7382715940475464,
+    "val_macro_f1": 0.7361000900465757,
+    "params": "{\"name\": \"lp_lr1e-3_ep25\", \"lr\": 0.001, \"weight_decay\": 0.0001, \"epochs\": 25}"
+  },
+  {
+    "model": "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+    "paradigm": "linear_probe",
+    "config": "lp_lr5e-4_ep25",
+    "val_acc": 0.7567901015281677,
+    "val_macro_f1": 0.7530104213652153,
+    "params": "{\"name\": \"lp_lr5e-4_ep25\", \"lr\": 0.0005, \"weight_decay\": 0.0001, \"epochs\": 25}"
+  },
+  {
+    "model": "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+    "paradigm": "lora",
+    "config": "lora_r8_a16_lr1e-4",
+    "val_acc": 0.9320987462997437,
+    "val_macro_f1": 0.9324289690281775,
+    "params": "{\"name\": \"lora_r8_a16_lr1e-4\", \"r\": 8, \"lora_alpha\": 16, \"lora_dropout\": 0.1, \"lr\": 0.0001, \"head_lr\": 0.0005, \"weight_decay\": 0.01, \"epochs\": 15}"
+  },
+  {
+    "model": "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+    "paradigm": "lora",
+    "config": "lora_r16_a32_lr5e-5",
+    "val_acc": 0.9370370507240295,
+    "val_macro_f1": 0.9368670967994639,
+    "params": "{\"name\": \"lora_r16_a32_lr5e-5\", \"r\": 16, \"lora_alpha\": 32, \"lora_dropout\": 0.1, \"lr\": 5e-05, \"head_lr\": 0.0005, \"weight_decay\": 0.01, \"epochs\": 15}"
+  },
+  {
+    "model": "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+    "paradigm": "few_shot",
+    "config": "fs_5w_5s_cos",
+    "val_acc": 0.6329333186149597,
+    "val_macro_f1": 0.6357481447347044,
+    "ci95": 0.00819944773635193,
+    "params": "{\"name\": \"fs_5w_5s_cos\", \"n_way\": 5, \"k_shot\": 5, \"q_query\": 10, \"num_episodes\": 300, \"metric\": \"cosine\", \"normalize\": true, \"train_head\": false}"
+  },
+  {
+    "model": "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+    "paradigm": "few_shot",
+    "config": "fs_5w_1s_cos",
+    "val_acc": 0.43833333253860474,
+    "val_macro_f1": 0.43759867875093394,
+    "ci95": 0.010066167500514728,
+    "params": "{\"name\": \"fs_5w_1s_cos\", \"n_way\": 5, \"k_shot\": 1, \"q_query\": 10, \"num_episodes\": 300, \"metric\": \"cosine\", \"normalize\": true, \"train_head\": false}"
+  },
+  {
+    "model": "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+    "paradigm": "few_shot",
+    "config": "fs_5w_5s_euc_head",
+    "val_acc": 0.8474666476249695,
+    "val_macro_f1": 0.8463745714595996,
+    "ci95": 0.005812511734778663,
+    "params": "{\"name\": \"fs_5w_5s_euc_head\", \"n_way\": 5, \"k_shot\": 5, \"q_query\": 10, \"num_episodes\": 300, \"metric\": \"euclidean\", \"normalize\": true, \"train_head\": true, \"head_epochs\": 15, \"head_lr\": 0.001}"
+  }
+]
